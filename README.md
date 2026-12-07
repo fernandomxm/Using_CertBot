@@ -53,7 +53,7 @@ $OCI dns record domain patch --zone-name-or-id domain.com.br --domain _acme-chal
 /root/atualiza_cert.sh (chmod 700)
 
 #!/bin/bash
-sudo certbot --manual --preferred-challenges dns certonly --manual-auth-hook /root/chage_dns_oci.sh --manual-cleanup-hook /root/remove_dns_oci.sh --email fernando@email.com --agree-tos --eff-email -d *.domain.com.br
+sudo certbot --non-interactive --force-renewal --manual --preferred-challenges dns certonly --manual-auth-hook /root/chage_dns_oci.sh --manual-cleanup-hook /root/remove_dns_oci.sh --email fernando@email.com --agree-tos --eff-email -d *.domain.com.br
 
 systemctl reload nginx
 
@@ -89,7 +89,7 @@ C:\Certbot\atualiza_cert.bat
 
 @echo off
 
-certbot certonly --manual --preferred-challenges dns --manual-auth-hook "C:\Certbot\change_dns_oci.bat" --manual-cleanup-hook "C:\Certbot\remove_dns_oci.bat" --email fernando@email.com --agree-tos --eff-email -d *.domain.com.br
+certbot certonly --non-interactive --force-renewal --manual --preferred-challenges dns --manual-auth-hook "C:\Certbot\change_dns_oci.bat" --manual-cleanup-hook "C:\Certbot\remove_dns_oci.bat" --email fernando@email.com --agree-tos --eff-email -d *.domain.com.br
 
 Resultado(Geração do certificado nesse caminho):
 Certificate is saved at: C:\Certbot\live\domain.com.br\fullchain.pem
