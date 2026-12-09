@@ -98,3 +98,10 @@ Key is saved at:         C:\Certbot\live\domain.com.br\privkey.pem
 Configurar Crontab(Linux) para rodar script atualiza_cert.sh mensalmente
 
 schtasks /create /tn "Certbot-Renovacao-Mensal" /tr "C:\Certbot\atualiza_cert.bat" /sc monthly /d 1 /st 08:00 /ru "SYSTEM" /rl highest
+
+CERTIFICADOS GERADOS NAS PASTAS
+
+• Linux: /etc/letsencrypt/live/[seu_dominio]/
+• Windows: C:\Certbot\live\[seu_dominio]\
+
+APONTAR NO WEBSERVER PARA ESSE CAMINHO
