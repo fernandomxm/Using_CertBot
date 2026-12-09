@@ -96,11 +96,15 @@ Key is saved at:         C:\Certbot\live\domain.com.br\privkey.pem
 
 #######################     CONFIGURACAO AGENDAMENTO MENSAL     ###################################
 
-Configurar Crontab(Linux) para rodar script atualiza_cert.sh mensalmente
+LINUX
+
+Configurar Crontab para rodar script atualiza_cert.sh mensalmente
 
 crontab -e
 
 0 8 1 * * root /root/atualiza_cert.sh
+
+WINDOWS
 
 schtasks /create /tn "Certbot-Renovacao-Mensal" /tr "C:\Certbot\atualiza_cert.bat" /sc monthly /d 1 /st 08:00 /ru "SYSTEM" /rl highest
 
