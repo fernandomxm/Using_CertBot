@@ -102,6 +102,7 @@ schtasks /create /tn "Certbot-Renovacao-Mensal" /tr "C:\Certbot\atualiza_cert.ba
 CERTIFICADOS GERADOS NAS PASTAS
 
 • Linux: /etc/letsencrypt/live/[seu_dominio]/
+
 • Windows: C:\Certbot\live\[seu_dominio]\
 
 APONTAR NO WEBSERVER PARA ESSE CAMINHO
