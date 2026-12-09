@@ -92,12 +92,18 @@ C:\Certbot\atualiza_cert.bat
 certbot certonly --non-interactive --force-renewal --manual --preferred-challenges dns --manual-auth-hook "C:\Certbot\change_dns_oci.bat" --manual-cleanup-hook "C:\Certbot\remove_dns_oci.bat" --email fernando@email.com --agree-tos --eff-email -d *.domain.com.br
 
 Resultado(Geração do certificado nesse caminho):
+
 Certificate is saved at: C:\Certbot\live\domain.com.br\fullchain.pem
+
 Key is saved at:         C:\Certbot\live\domain.com.br\privkey.pem
+
+#######################     CONFIGURACAO AGENDAMENTO MENSAL     ###################################
 
 Configurar Crontab(Linux) para rodar script atualiza_cert.sh mensalmente
 
 schtasks /create /tn "Certbot-Renovacao-Mensal" /tr "C:\Certbot\atualiza_cert.bat" /sc monthly /d 1 /st 08:00 /ru "SYSTEM" /rl highest
+
+###############################     PASTA COM CERTIFICADOS GERADOS     ##############################
 
 CERTIFICADOS GERADOS NAS PASTAS
 
